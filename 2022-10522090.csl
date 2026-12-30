@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="never">
+  <info>
+    <title>Institut Teknologi Bandung - S1 Kimia (Pedoman Skripsi 2022)</title>
+    <title-short>ITB S1 Kimia 2022</title-short>
+    <id>http://www.zotero.org/styles/institut-teknologi-bandung-s1-kimia-2022</id>
+    <link href="http://www.zotero.org/styles/institut-teknologi-bandung-sekolah-pascasarjana" rel="template"/>
+    <category citation-format="author-date"/>
+    <category field="chemistry"/>
+    <summary>Format author-date mengikuti contoh pada template Pedoman Skripsi Program Studi Sarjana Kimia FMIPA ITB edisi 2022. Bukan style resmi program studi.</summary>
+    <updated>2026-12-30T07:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <!--
+    CARA KERJA dan / and / et al. / dkk
+    - Daftar pustaka selalu memakai "dan": term "and" di bawah ini diganti menjadi "dan".
+    - Sitasi di teks tidak memakai term "and". Dua nama disambung lewat atribut delimiter (" and " atau " dan ").
+    - Field Language kosong    : publikasi berbahasa Inggris  -> and / et al.
+    - Field Language terisi    : publikasi berbahasa Indonesia -> dan / dkk
+      CSL hanya bisa memeriksa apakah field terisi, bukan isinya. Jangan isi Language untuk publikasi berbahasa Inggris.
+    Locale tanpa xml:lang berlaku untuk semua bahasa, jadi hasil tidak bergantung pada Citation language di Mendeley Cite.
+  -->
+  <locale>
+    <terms>
+      <term name="and">dan</term>
+      <term name="et-al">et al.</term>
+      <term name="and others">dkk</term>
+      <term name="no date" form="short">t.t.</term>
+      <term name="page-range-delimiter">&#160;&#8211;&#160;</term>
+      <term name="editor" form="short">
+        <single>Editor</single>
+        <multiple>Eds</multiple>
+      </term>
+      <term name="page" form="short">
+        <single>hlm.</single>
+        <multiple>hlm.</multiple>
+      </term>
+      <term name="month-01">Januari</term>
+      <term name="month-02">Februari</term>
+      <term name="month-03">Maret</term>
+      <term name="month-04">April</term>
+      <term name="month-05">Mei</term>
+      <term name="month-06">Juni</term>
+      <term name="month-07">Juli</term>
+      <term name="month-08">Agustus</term>
+      <term name="month-09">September</term>
+      <term name="month-10">Oktober</term>
+      <term name="month-11">November</term>
+      <term name="month-12">Desember</term>
+    </terms>
+  </locale>
+
+  <!-- SITASI DI TEKS -->
+  <macro name="author-cite">
+    <choose>
+      <if variable="language">
+        <names variable="author">
+          <name form="short" delimiter=" dan " delimiter-precedes-et-al="never"/>
+          <et-al term="and others"/>
+          <substitute>
+            <names variable="editor"/>
+            <text macro="title-cite"/>
+          </substitute>
+        </names>
+      </if>
+      <else>
+        <names variable="author">
+          <name form="short" delimiter=" and " delimiter-precedes-et-al="never"/>
+          <et-al term="et-al"/>
+          <substitute>
+            <names variable="editor"/>
+            <text macro="title-cite"/>
+          </substitute>
+        </names>
+      </else>
+    </choose>
+  </macro>
+  <macro name="title-cite">
+    <text variable="title" form="short" font-style="italic"/>
+  </macro>
+  <macro name="locator-cite">
+    <group delimiter=" ">
+      <label variable="locator" form="short"/>
+      <text variable="locator"/>
+    </group>
+  </macro>
+
+  <!-- KOMPONEN BERSAMA -->
+  <macro name="year">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </if>
+      <else>
+        <text term="no date" form="short"/>
+      </else>
+    </choose>
+    <text variable="year-suffix"/>
+  </macro>
+  <macro name="author">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="contextual" initialize-with="." name-as-sort-order="all" sort-separator=", "/>
+      <substitute>
+        <names variable="editor">
+          <name and="text" delimiter=", " delimiter-precedes-last="always" initialize-with="." name-as-sort-order="all" sort-separator=", "/>
+          <label form="short" prefix=", "/>
+        </names>
+        <text macro="title-as-author"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="title-as-author">
+    <text variable="title" font-style="italic"/>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <name and="text" delimiter=", " delimiter-precedes-last="always" initialize-with="." name-as-sort-order="all" sort-separator=", "/>
+      <label form="short" prefix=", "/>
+    </names>
+  </macro>
+  <macro name="place">
+    <choose>
+      <if variable="publisher-place">
+        <text variable="publisher-place"/>
+      </if>
+      <else>
+        <text variable="event-place"/>
+      </else>
+    </choose>
+  </macro>
+  <!-- Mendeley Cite mengirim field Pages milik tipe Book sebagai number-of-pages, bukan page -->
+  <macro name="pages">
+    <choose>
+      <if variable="page">
+        <text variable="page"/>
+      </if>
+      <else>
+        <text variable="number-of-pages"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="edition">
+    <group delimiter=" ">
+      <text value="edisi"/>
+      <text variable="edition"/>
+    </group>
+  </macro>
+  <macro name="volume">
+    <choose>
+      <if variable="volume">
+        <text variable="volume" font-weight="bold"/>
+      </if>
+      <else>
+        <text variable="issue" font-weight="bold"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="url-accessed">
+    <group delimiter=", ">
+      <text variable="URL"/>
+      <group delimiter=" ">
+        <text value="diunduh pada"/>
+        <date variable="accessed" delimiter=" ">
+          <date-part name="day"/>
+          <date-part name="month"/>
+          <date-part name="year"/>
+        </date>
+      </group>
+    </group>
+  </macro>
+
+  <!-- ISI ENTRI PER JENIS PUBLIKASI -->
+  <macro name="body">
+    <choose>
+      <!-- Contoh pedoman: Baker 1998, Cotton 1998, Kramer 2005 -->
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <text variable="container-title" font-style="italic"/>
+          <text macro="volume"/>
+          <text macro="pages"/>
+        </group>
+      </if>
+      <!-- Contoh pedoman: Hill 1997. Edisi tidak diatur pedoman, ditulis bila field Edition terisi -->
+      <else-if type="book" match="any">
+        <group delimiter=", ">
+          <text variable="title" font-style="italic"/>
+          <text macro="edition"/>
+          <text variable="publisher"/>
+          <text macro="place"/>
+          <text macro="pages"/>
+        </group>
+      </else-if>
+      <!-- Contoh pedoman: Kumai 1985 -->
+      <else-if type="chapter entry entry-dictionary entry-encyclopedia" match="any">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <group delimiter=" ">
+            <text variable="page"/>
+            <choose>
+              <if variable="container-title editor" match="any">
+                <text value="dalam" font-style="italic"/>
+              </if>
+            </choose>
+            <group delimiter=", ">
+              <text macro="editor"/>
+              <text variable="container-title" font-style="italic"/>
+            </group>
+          </group>
+          <text macro="edition"/>
+          <text variable="number-of-pages" suffix=" p."/>
+          <text variable="publisher"/>
+          <text macro="place"/>
+        </group>
+      </else-if>
+      <!-- Contoh pedoman: Stark 1998 -->
+      <else-if type="paper-conference speech" match="any">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <choose>
+            <if variable="container-title">
+              <text variable="container-title" font-style="italic"/>
+            </if>
+            <else>
+              <text variable="event" font-style="italic"/>
+            </else>
+          </choose>
+          <text macro="place"/>
+          <text macro="editor"/>
+          <text variable="publisher"/>
+          <text macro="pages"/>
+        </group>
+      </else-if>
+      <!-- Contoh pedoman: Wijaya 1996. Bila jenis tidak tersedia, dianggap disertasi seperti contoh pedoman -->
+      <else-if type="thesis">
+        <group delimiter=", ">
+          <text variable="title" font-style="italic"/>
+          <choose>
+            <if variable="genre">
+              <text variable="genre"/>
+            </if>
+            <else>
+              <text value="Disertasi Program Doktor"/>
+            </else>
+          </choose>
+          <text variable="publisher"/>
+          <text macro="pages"/>
+        </group>
+      </else-if>
+      <!-- Tidak ada contoh di pedoman: diperlakukan seperti buku -->
+      <else-if type="report">
+        <group delimiter=", ">
+          <text variable="title" font-style="italic"/>
+          <text variable="number"/>
+          <text variable="publisher"/>
+          <text macro="place"/>
+          <text macro="pages"/>
+        </group>
+      </else-if>
+      <!-- Contoh pedoman: Pustaka dari Situs Internet (Dillmann 2001, Hardin 2002, Jorion 1997, Wang 2001) -->
+      <else-if type="webpage post post-weblog" match="any">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <text macro="url-accessed"/>
+        </group>
+      </else-if>
+      <else>
+        <group delimiter=", ">
+          <choose>
+            <if variable="container-title">
+              <text variable="title"/>
+              <text variable="container-title" font-style="italic"/>
+              <text macro="volume"/>
+            </if>
+            <else>
+              <text variable="title" font-style="italic"/>
+            </else>
+          </choose>
+          <text variable="publisher"/>
+          <text macro="place"/>
+          <text macro="pages"/>
+          <choose>
+            <if variable="container-title publisher" match="none">
+              <text macro="url-accessed"/>
+            </if>
+          </choose>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <!-- Pedoman menaruh sumber internet di bagian terpisah setelah pustaka lain -->
+  <macro name="internet-last">
+    <choose>
+      <if type="webpage post post-weblog" match="any">
+        <text value="2"/>
+      </if>
+      <else>
+        <text value="1"/>
+      </else>
+    </choose>
+  </macro>
+
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <sort>
+      <key macro="author"/>
+      <key variable="issued"/>
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <text macro="author-cite"/>
+        <text macro="year"/>
+        <text macro="locator-cite"/>
+      </group>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true" entry-spacing="1" line-spacing="1">
+    <sort>
+      <key macro="internet-last"/>
+      <key macro="author"/>
+      <key variable="issued"/>
+      <key variable="title"/>
+    </sort>
+    <layout suffix=".">
+      <group delimiter="&#160;: ">
+        <group delimiter=" ">
+          <text macro="author"/>
+          <text macro="year" prefix="(" suffix=")"/>
+        </group>
+        <text macro="body"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>
