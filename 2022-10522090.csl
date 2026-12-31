@@ -3,28 +3,25 @@
   <info>
     <title>Institut Teknologi Bandung - S1 Kimia (Pedoman Skripsi 2022)</title>
     <title-short>ITB S1 Kimia 2022</title-short>
-    <id>http://www.zotero.org/styles/institut-teknologi-bandung-s1-kimia-2022</id>
+    <id>https://raw.githubusercontent.com/cation-pi/csl-itb-s1-kimia/main/2022-10522090.csl</id>
     <link href="http://www.zotero.org/styles/institut-teknologi-bandung-sekolah-pascasarjana" rel="template"/>
     <category citation-format="author-date"/>
     <category field="chemistry"/>
-    <summary>Format author-date mengikuti contoh pada template Pedoman Skripsi Program Studi Sarjana Kimia FMIPA ITB edisi 2022. Bukan style resmi program studi.</summary>
-    <updated>2026-12-30T07:00:00+00:00</updated>
+    <summary>Format author-date mengikuti contoh pada template Pedoman Skripsi Program Studi Sarjana Kimia FMIPA ITB edisi 2022. Atas permintaan reviewer, sitasi di teks selalu memakai bentuk Inggris. Bukan style resmi program studi.</summary>
+    <updated>2026-12-31T00:00:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
   <!--
-    CARA KERJA dan / and / et al. / dkk
-    - Daftar pustaka selalu memakai "dan": term "and" di bawah ini diganti menjadi "dan".
-    - Sitasi di teks tidak memakai term "and". Dua nama disambung lewat atribut delimiter (" and " atau " dan ").
-    - Field Language kosong    : publikasi berbahasa Inggris  -> and / et al.
-    - Field Language terisi    : publikasi berbahasa Indonesia -> dan / dkk
-      CSL hanya bisa memeriksa apakah field terisi, bukan isinya. Jangan isi Language untuk publikasi berbahasa Inggris.
+    CARA KERJA and / dan / et al.
+    - Sitasi di teks selalu memakai "and" dan "et al." (permintaan reviewer). Dua nama disambung lewat atribut delimiter,
+      bukan term "and". Field Language di Mendeley tidak dibaca, jadi boleh kosong atau terisi.
+    - Daftar pustaka memakai "dan" seperti contoh pedoman: term "and" di bawah ini diganti menjadi "dan".
     Locale tanpa xml:lang berlaku untuk semua bahasa, jadi hasil tidak bergantung pada Citation language di Mendeley Cite.
   -->
   <locale>
     <terms>
       <term name="and">dan</term>
       <term name="et-al">et al.</term>
-      <term name="and others">dkk</term>
       <term name="no date" form="short">t.t.</term>
       <term name="page-range-delimiter">&#160;&#8211;&#160;</term>
       <term name="editor" form="short">
@@ -52,28 +49,14 @@
 
   <!-- SITASI DI TEKS -->
   <macro name="author-cite">
-    <choose>
-      <if variable="language">
-        <names variable="author">
-          <name form="short" delimiter=" dan " delimiter-precedes-et-al="never"/>
-          <et-al term="and others"/>
-          <substitute>
-            <names variable="editor"/>
-            <text macro="title-cite"/>
-          </substitute>
-        </names>
-      </if>
-      <else>
-        <names variable="author">
-          <name form="short" delimiter=" and " delimiter-precedes-et-al="never"/>
-          <et-al term="et-al"/>
-          <substitute>
-            <names variable="editor"/>
-            <text macro="title-cite"/>
-          </substitute>
-        </names>
-      </else>
-    </choose>
+    <names variable="author">
+      <name form="short" delimiter=" and " delimiter-precedes-et-al="never"/>
+      <et-al term="et-al"/>
+      <substitute>
+        <names variable="editor"/>
+        <text macro="title-cite"/>
+      </substitute>
+    </names>
   </macro>
   <macro name="title-cite">
     <text variable="title" form="short" font-style="italic"/>
@@ -333,3 +316,4 @@
     </layout>
   </bibliography>
 </style>
+
